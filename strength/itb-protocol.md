@@ -86,6 +86,41 @@ survive a compressed week.
 **Progression:** add reps to the top of the range first, then load. **Progress the weak side and
 match the strong side to it** — the goal is symmetry, not a bigger total.
 
+### If the side plank is too hard
+
+**Added 2026-12-13. Athlete, on the side plank with top-leg abduction: *"I'm not strong enough for
+that."*** The table above prescribed the hardest version of the movement with no way down from it,
+which is a gap in the file and not a gap in him — a full side plank is a demanding trunk hold, and
+**the abduction demand it carries can be trained with no trunk load at all.**
+
+**The substitute, and it is a good one on its own merits: side-lying hip abduction on the floor.**
+
+> Lie on your side, bottom leg bent for a stable base, top leg straight and in line with the torso.
+> Lift the top leg to ~30-45°, **leading with the heel**, pause, lower slow. 12-15 each side.
+> **Toe pointed slightly DOWN, not up** — toe-up rotates the hip and hands the work to TFL, which
+> pulls on the ITB. That cue is the exercise.
+
+**This is not a lesser exercise, it is a more isolated one.** It asks the glute med for the same job
+with the trunk taken out, which is the right trade when the trunk is what is failing first.
+
+**The ladder back, when he wants it:**
+
+| step | what changes |
+|---|---|
+| **1. Knee side plank** | elbow + **bottom knee** down, knees bent 90°. Straight line knee-to-shoulder rather than ankle-to-shoulder. **Roughly halves the lever** — this is the step that does the work |
+| **2. Kickstand** | full side plank, top foot planted on the floor in front. A third contact point |
+| **3. Feet stacked** | the version in the table above |
+| **4. Add the top-leg lift** | only once step 3 holds clean for 30s |
+
+**And this changes the baseline test, which is the part that would have been quietly corrupted.**
+§ Measure first prescribes *side-plank hold to failure, L vs R* on a position he cannot hold. **Run
+it from the knees and write down which version was used** — a number from an easier position is
+fine; a missing number is not, and a number whose position was not recorded is worse than either,
+because the 8-week re-test will silently compare two different exercises.
+
+**Same rule for every other regression here.** Whatever version he performs, the version is part of
+the measurement.
+
 **Never progress load in a week where running volume steps up.** One new stress at a time; that
 is the rule that kept the hip flexor work clean.
 
