@@ -86,6 +86,44 @@ survive a compressed week.
 **Progression:** add reps to the top of the range first, then load. **Progress the weak side and
 match the strong side to it** — the goal is symmetry, not a bigger total.
 
+### Hip hikes on the stairs — greasing the groove (2026-12-14)
+
+**Athlete, 2026-12-14: *"every time I go up or down the stairs in my house I'm doing 8-10 hip dips
+per side at the top of the stairs."*** So item 1 above is no longer a 3×12 block inside a session —
+it is distributed across the day, every trip up or down.
+
+**Keep it. It fits the failure mode better than the prescribed dose does.** The problem this file
+exists to fix is **abductor endurance under accumulated load** at hour four, not a one-rep max — and
+high-frequency submaximal volume is the standard way to build exactly that, at an intensity low
+enough that it never interferes with running. A staircase is also the one piece of equipment the
+protocol asks for, already in the house, with a built-in trigger.
+
+**Three things it changes, and the third is the one that matters:**
+
+- **"Never on consecutive days" does not apply to it.** That rule was written for the 15-minute
+  session as a whole, where single-leg RDLs and suitcase carries are loaded. **Bodyweight hip hikes
+  at 8-10 reps are nowhere near the dose that needs a rest day** — and if they ever get sore, that
+  is the signal to thin the trips, not a reason to drop the habit.
+- **The session dose drops to match.** Running the full 3×12 in the Wed/Fri/weekend sessions *on top
+  of* all-day stair volume is double-counting. **Drop hip hike from the session** while the stairs
+  habit is live, and spend those minutes on the five items that have no daily equivalent.
+- **The weak side no longer sets the dose, and it should.** "8-10 per side" is symmetric by
+  construction, so the left side — **the only side that has ever failed** — gets the same volume as
+  the right rather than more. **Bias it: 8-10 on the right, 12-15 on the left**, until the asymmetry
+  number says otherwise.
+
+**And it quietly eats the baseline test.** § Measure first prescribes *hip-hike reps to failure, L
+vs R*, that test is still outstanding, and **a few weeks of daily submaximal reps will raise the
+number it was meant to anchor.** Take it now, before the habit accumulates — a baseline measured
+after the training has started is not a baseline.
+
+**Form is the whole exercise and it degrades when it is casual.** Done fifteen times a day with no
+mirror and no attention, the thing that slips is the one that matters: the pelvis must be driven
+back level **by the stance-side glute med**, not by pushing off the floor with the free leg, leaning
+the torso, or hiking from the lower back. **Slow, stand tall, free foot hanging and doing nothing.**
+Ten honest reps beat thirty sloppy ones, and sloppy reps here train the TFL — which pulls on the
+ITB, which is the thing being fixed.
+
 ### If the side plank is too hard
 
 **Added 2026-12-13. Athlete, on the side plank with top-leg abduction: *"I'm not strong enough for
