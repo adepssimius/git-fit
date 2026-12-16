@@ -182,6 +182,12 @@ pace:
                              # 2:30 one day and 3:20 another will read as off-target on most of
                              # them. The band is descriptive — it exists so the step compiles and
                              # so the plan records what a stride is for him. It is not a cap.
+                             #
+                             # SETTLED BY THE ATHLETE 2026-12-16: "I don't care about what the
+                             # guide says. If it says stride I run max effort even if the pace
+                             # target is different." So an off-band stride is not non-compliance
+                             # and is not a reason to re-push a guide. See
+                             # rules/endurance-authoring.md § Strides, item 3.
 
   stride_hill: effort        # NOT A PACE, AND DELIBERATELY SO. Uphill 20s reps run on effort and
                              # duration; write them `target_mode: effort`, the way

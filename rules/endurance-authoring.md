@@ -77,10 +77,19 @@ hill rather than the runner. There is also nothing to anchor one on: the repo's 
 a whole-session `maxSpeed` with nothing tying it to an uphill rep. See the `stride_hill` comment in
 `zones.yml` for the full reasoning.
 
-**And `stride_flat` is descriptive, not a cap.** A stride is a TARGET in the table below, so the
-band alerts in both directions — a genuine max effort that is 2:30 one day and 3:20 the next will
-read off-target on most of them. The band exists so the step compiles and so the plan records what
-a stride is for this athlete. Say in `follow:` that effort governs.
+### 3. "Stride" on the watch means max effort, whatever the band says
+
+**Athlete, 2026-12-16:** ***"I don't care about what the guide says. If it says stride I run max
+effort even if the pace target is different."***
+
+**So a stride pace band is descriptive and never a cap.** Do not author a stride step expecting the
+number to govern, do not treat an off-band stride as non-compliance, and do not re-push a guide just
+to correct a stride pace — he will run the rep the same either way. `stride_flat` exists so the step
+compiles and so the plan records what a stride actually is for him.
+
+A stride is a TARGET in the table below, so the band alerts in both directions anyway: a genuine max
+effort that is honestly 2:30 one day and 3:20 the next reads off-target on most of them. **Say in
+`follow:` that effort governs, and let the band be wrong quietly.**
 
 ## Step titles — write prose, ship tokens
 
