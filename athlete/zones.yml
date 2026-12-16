@@ -130,8 +130,81 @@ pace:
   #     with a shiny new PR in the legs, not weaker. Do not touch them until the Big Day.
   vo2: "5:09"                # = 5k PR pace. WAS 5:18, moved 2026-08-23 on the TT.
   rep: "4:55"                # short reps (200-400m), ~3k effort. WAS 5:05, moved with vo2.
-  stride: "4:25"             # 20-30s strides — fast but not sprinting form. WAS 4:35, moved
-                             # with vo2.
+  # FLAT AND HILL STRIDES ARE SEPARATE, AND ONLY ONE OF THEM IS A PACE.
+  # Split 2026-12-16 on athlete instruction ("We probably need separate paces for hill strides vs
+  # flat"), answered by poll the same morning: effort for hills, a measured pace for flat.
+  # Until then a single `stride` key served both while the session files quietly used two
+  # different bands — flat at 4:10-4:40, hill at 4:40-5:10. Once flat was measured at 3:05 the
+  # shared key became actively wrong for hills, which is what forced the split.
+
+  stride_flat: "3:05"        # 20s flat strides. MEASURED 2026-12-15, on athlete instruction ("reset
+                             # stride pace from that workout"). WAS 4:25 — derived as vo2-43s off
+                             # the 5k TT, and WRONG BY ~80s/km.
+                             #
+                             # 4:25 was the one number at the speed end that was never measured.
+                             # vo2 and rep sit close enough to 5k pace that extrapolating from it
+                             # is defensible; a 20s flying effort is not predictable from a 25:44
+                             # 5k in either direction, and here the 5k UNDER-predicted him badly.
+                             # 4:25 is roughly his 800m pace, which recruits far less than a
+                             # stride is supposed to. This is the same extrapolation failure the
+                             # header warns about, pointing the other way.
+                             #
+                             # THE MEASUREMENT. 2026-12-15, 6x20s flat, run deliberately at max
+                             # (athlete: "I ran the strides as max pace"). Held plateau pace per
+                             # rep, from the SML speed trace, samples within 10% of each rep's
+                             # peak:
+                             #   rep 1  2:27/km   <- the only rep off full recovery
+                             #   rep 3  3:10/km
+                             #   rep 5  3:04/km
+                             #   rep 6  3:16/km
+                             #   reps 2 and 4 dropped GPS — single samples, floors not readings
+                             # 3:05 is the mean of reps 3/5/6, i.e. WHAT HE REPEATED, not what he
+                             # hit once. With the authoring rule's centred expansion that gives
+                             # 2:50-3:20, which brackets all three; rep 1 sits fast of the band on
+                             # purpose.
+                             #
+                             # DELIBERATELY NOT SET FROM REP 1. 2:27 is a real number and it is
+                             # not a prescription — it was rep 1 of 6 and nothing after it came
+                             # within 35s/km. Anchoring on it would repeat the 4:25 mistake with
+                             # the sign flipped.
+                             #
+                             # RE-READ THIS AFTER THE NEXT FLAT STRIDE SESSION. The walk-back was
+                             # 60s and the athlete reported it as too short ("I felt like I needed
+                             # another 30 seconds"), so every rep after the first was run on
+                             # incomplete phosphocreatine recovery and 3:05 is therefore a FLOOR on
+                             # his repeatable stride pace. The first session run on the 90s
+                             # walk-back should come in faster, and this number should move again
+                             # when it does. See log/2026-12-15.md.
+                             #
+                             # AND NOTE THE INSTRUMENT PROBLEM, which a pace number cannot fix:
+                             # endurance-authoring.md makes a stride step a TARGET, so the band
+                             # alerts in BOTH directions and a max-effort rep that is honestly
+                             # 2:30 one day and 3:20 another will read as off-target on most of
+                             # them. The band is descriptive — it exists so the step compiles and
+                             # so the plan records what a stride is for him. It is not a cap.
+
+  stride_hill: effort        # NOT A PACE, AND DELIBERATELY SO. Uphill 20s reps run on effort and
+                             # duration; write them `target_mode: effort`, the way
+                             # endurance/2026-11-18-easy-hill-strides.md already did.
+                             #
+                             # WHY NO NUMBER. A hill stride's pace is set by the gradient, and the
+                             # gradient is the athlete's choice on the day — 2026-12-19's session
+                             # says "pick a hill you can run up hard for 20s". So a fixed band
+                             # describes the hill, not the runner: on a 12% pitch 4:40/km is
+                             # unreachable, on a 4% rise it is a jog. The old 4:40-5:10 band was
+                             # never evidence of anything; it was flat stride pace with a penalty
+                             # applied.
+                             #
+                             # AND THERE IS NO MEASUREMENT TO ANCHOR ONE ON. The repo's only hill
+                             # stride figure is log/2026-11-18.md's max 6.77 m/s = 2:28/km, which
+                             # is a whole-session `maxSpeed` with nothing tying it to an uphill
+                             # rep — and it is within 4s/km of 2026-12-15's FLAT rep 1 (2:24/km),
+                             # which is not credible for a real hill. Treat it as unattributed.
+                             #
+                             # Inventing a hill number here is exactly how `stride: 4:25` happened:
+                             # a plausible figure at the speed end that nothing ever measured. If a
+                             # band is needed for a step to compile, write it wide and say in the
+                             # session's `follow:` that effort governs.
 
   # Two distinct recoveries, not one — they serve different reps and shouldn't be collapsed:
   jog_recovery: "7:10-7:40"  # float/jog between quality reps (threshold, uphill threshold,

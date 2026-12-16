@@ -24,6 +24,8 @@ actually meant as minutes.
   the Big Day and lap sims. **Never as a run/walk protocol inside a training run** — that is a
   race-day tactic only (`training/block.md` rule 6). `- 90s` alone is invalid or ambiguous; write
   `- 90s 8:00/km Pace` or `- 90s 9:00/km Pace` depending on which of the two applies.
+- **A flat stride walk-back is 90s, not 60s — and it is LONGER than a hill stride's, not
+  shorter.** Added 2026-12-16; see below.
 - **Section headers are lines without a leading `-`.** `Warmup`, `Main Set 3x`, `Cooldown` are
   headers; every prescribed step is a `-` line under one. Repeat blocks (`Main Set Nx`) need a blank
   line before and after.
@@ -31,6 +33,54 @@ actually meant as minutes.
   that needs to guide the athlete in real time on the watch.
 - **Step titles are capped at 13 characters on the watch.** Write the header for a human reading
   the plan; the compiler renders it into a fixed token vocabulary — see below.
+
+## Strides: the flat walk-back is the long one, and only flat strides get a pace
+
+**Added 2026-12-16, from `log/2026-12-15.md`.** Two things about strides were written backwards
+across every stride session in the repo, and both came from the same wrong assumption — that a flat
+stride is a submaximal effort.
+
+### 1. Flat strides get a 90s walk-back. Hill strides need less.
+
+**The repo had it inverted.** Every flat stride session was written with 60s (11-24, 12-03, 12-05,
+12-15); every hill stride session with 90s or 2min (08-04, 08-11, 08-25, 09-15, 09-22, 11-18,
+11-28, 12-19). The 90s on hills was really just *the walk back down the hill*, and flat strides got
+less because nobody expected them to be run at max.
+
+**They are run at max.** Athlete, 2026-12-15: *"I ran the strides as max pace"* — ~3:05/km held,
+2:24/km peak. At that intensity the limiter is phosphocreatine resynthesis, which needs 2-3min for
+near-full restoration; 60s returns roughly two-thirds. **A hill rep is velocity-capped by the
+gradient and costs the nervous system far less, so it is the flat rep that needs the longer rest.**
+
+**The evidence, for the next person who wants to shorten it back:** on a uniform 60s walk-back, rep
+1 held 2:27/km and reps 3, 5 and 6 held 3:10, 3:04 and 3:16 — one fast rep then a flat slower
+plateau, which is what incomplete recovery looks like. The athlete said the same thing unprompted
+from the inside: *"I felt like I needed another 30 seconds to recover between the strides."*
+
+**Write `- 90s 10:30/km Pace`. Exactly 90s — not a range.** Set by the athlete, 2026-12-16: *"Put
+the flat stride recovery length at 90s exactly for now. I don't want ambiguity."*
+
+**Do not re-introduce a range.** An earlier version of this section said 90-120s and noted that 2min
+was defensible, which is the ambiguity he removed — a band invites a judgement call on every rep
+and he has to make it mid-session with a watch beeping. 2026-11-18's hill session did use 2min;
+that is history, not a licence to widen this. **If 90s turns out to be short, change the number and
+say so here — do not turn it back into a range.**
+
+### 2. Only flat strides take a pace target
+
+`athlete/zones.yml` carries **`stride_flat`** (a measured pace) and **`stride_hill: effort`** (not a
+pace at all). Write hill strides `target_mode: effort`.
+
+**A hill stride's pace is set by the gradient, and the gradient is the athlete's choice on the day** —
+the sessions say "pick a hill you can run up hard for 20s". A fixed band therefore describes the
+hill rather than the runner. There is also nothing to anchor one on: the repo's only hill figure is
+a whole-session `maxSpeed` with nothing tying it to an uphill rep. See the `stride_hill` comment in
+`zones.yml` for the full reasoning.
+
+**And `stride_flat` is descriptive, not a cap.** A stride is a TARGET in the table below, so the
+band alerts in both directions — a genuine max effort that is 2:30 one day and 3:20 the next will
+read off-target on most of them. The band exists so the step compiles and so the plan records what
+a stride is for this athlete. Say in `follow:` that effort governs.
 
 ## Step titles — write prose, ship tokens
 
