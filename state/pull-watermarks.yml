@@ -23,13 +23,13 @@
 # of reality makes the gap permanent and invisible — the opposite of what this file is for.
 
 suunto:
-  last_pull_at: 2026-12-16T07:31:16-05:00
-  last_pull_ms: 1797424276621
+  last_pull_at: 2026-12-19T08:31:56-05:00
+  last_pull_ms: 1797687116719
   lookback_hours: 48
   covers: wellness_sleep, wellness_recovery, workouts_list
 
 liftosaur:
-  last_pull_at: 2026-12-16T07:31:16-05:00
-  last_pull_ms: 1797424276621
+  last_pull_at: 2026-12-19T08:31:56-05:00
+  last_pull_ms: 1797687116719
   lookback_hours: 48
   covers: get_history. Program text is read fresh every brief, so it is not watermarked.
