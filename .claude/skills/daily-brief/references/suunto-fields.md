@@ -176,6 +176,48 @@ data in the payload; it is a standard Google-encoded polyline, and `heat_load.py
 workout with no polyline was indoors, which is also how the script decides whether outdoor
 weather applies at all.
 
+## Which route, which hill: check the track before asking him (2026-12-19)
+
+**Those `{0, 0}` fields are what makes this look impossible, and they are the only thing that is
+missing.** Location is in the payload, so **"was this the same hill as last time?" is a question
+the data answers** — do not put it to the athlete first.
+
+Athlete, 2026-12-19, after being asked which hill his strides were on: *"You should be able to see
+my location for the strides, no?"* He could, the check took two calls, and it confirmed him to
+within **3.3 metres**.
+
+**Two sources, and you usually want both:**
+
+| want | use |
+|---|---|
+| the whole route, to compare against another session | the `polyline` from `workouts_list` / `workouts_get` — Google-encoded, ~5 decimal degrees |
+| where a specific rep happened | `workouts_sml` with `streams: ["Latitude","Longitude","UTC"]` |
+
+**The SML fixes are in RADIANS.** `0.7483758` is `42.8787°` — multiply by `180/pi`. A value that
+looks like 0.7 is not a truncated latitude.
+
+**Match reps to fixes by time.** The `Interval` windows' `TimeISO8601` is the **END** of the
+window, so a 20s rep spans `end - 20s` to `end`. **Watch `downsample`** — it is applied after the
+stream filter, so a setting that leaves ~10s between samples will give a 20s rep two or three
+fixes and some reps none at all. Missing fixes at that resolution are the downsample, **not** a GPS
+dropout; do not report one as the other.
+
+**Comparing two sessions:** decode both, then take the minimum distance from each of session A's
+rep fixes to any point in session B's track. On 2026-12-19 vs 2026-09-15 that came out 0.0-3.3 m
+across the whole rep stretch — **smaller than GPS noise, so the same road**. A real route change
+shows up as tens or hundreds of metres; there is no ambiguous middle to agonise over.
+
+**This is the third instance of one error.** Asking him to verify ZoneSense while holding a payload
+with `DYNAMIC_DFA` in it (2026-09-20), claiming the SML has no lap field after a filtered query
+(2026-09-17), and this. **Before asking him to confirm anything, check whether the pull already
+says it.**
+
+**One thing the GPS must NOT be used for: prescribing where he goes.** Same athlete, same evening,
+five minutes later: *"Don't assume I'll always be on this hill. I'll probably pick it most of the
+time but don't prescribe it."* **Two sessions on one hill is a preference, not a fixture.** Use the
+track to identify what he did; keep the session's own wording (*"pick a hill you can run up hard for
+20s"*) intact.
+
 ## Fragmentation
 
 `wellness_sleep` returns **one item per sleep segment**, not per night. A fragmented night appears
