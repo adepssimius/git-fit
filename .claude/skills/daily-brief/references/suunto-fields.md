@@ -355,6 +355,8 @@ mcp__suuntool__workouts_sml(key=<key>, streams=["Nonexistent"],
 |---|---|---|---|---|---|
 | 2026-08-23 | 5k PR time trial, 25:44 | **48.6** | 33 | 199.2 | 5.0 |
 | 2026-10-17 | Ghost Train, 100.1km in 19h27 | **48.0** | 34 | 46.5 | 2.8 |
+| 2026-12-19 | Hill strides, 6x20s, 60min mostly easy | **47.2** | 35 | 58.5 | 3.1 |
+| 2026-12-20 | Threshold, 15min at ~5:08/km | **48.2** | 33 | 110.1 | 3.9 |
 
 **Trust the 5k reading and discount the race one.** The estimate is modelled from the HR/pace
 relationship during running, so it needs sustained running at a decent intensity to be meaningful.
@@ -374,3 +376,28 @@ worst possible input for it, and the lower `PeakTrainingEffect` (2.8 vs 5.0) say
   before he sees it.
 - **A 1-2 point move is noise.** Two readings eight weeks apart differed by 0.6 through a whole
   training block. Look for a trend across several good-quality readings, not a single number.
+
+### A reading off a mostly-aerobic session is an ARTIFACT, and the correction is not a fitness gain
+
+**Athlete, 2026-12-20:** *"VO2 estimate errors are typical when the workout is mostly aerobic. I'm
+not surprised by that jump."*
+
+**47.2 on 12-19 and 48.2 on 12-20 are one day apart.** Nobody gains a point of VO2max overnight, so
+**the move is the estimator finding its footing, not him changing.** 12-19 was 60min that was
+mostly easy running with six 20s reps in it; 12-20 was 15min at ~5:08/km, which is the kind of
+sustained HR/pace relationship the model is built on. **The low reading was the error and the high
+one is the correction** — not the other way round.
+
+**This is the same mechanism as the Ghost Train 48.0 two entries up, and it generalises:** the
+estimate degrades in proportion to how little hard running it has seen. Four months of easy running
+and a 30-day layoff is a long time with no usable input.
+
+**What this corrects:** `log/2026-12-19.md` read 47.2 as deconditioning showing up in the number,
+citing the "expect it to DROP first" bullet above. **The deconditioning is real; the 1.4-point size
+of the drop was mostly the estimator.** Both bullets stay true — just don't attribute a move to
+fitness when the input quality changed underneath it.
+
+**How to report a reading, in one line:** say what session produced it. *"48.2 off a threshold
+block"* and *"47.2 off an easy hour"* are not comparable numbers, and a table of bare values
+invites exactly that comparison. **Prefer readings from sustained hard running**; the 01-02 5k is
+the next good one.
