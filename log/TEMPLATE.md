@@ -4,6 +4,9 @@ readiness: null           # green | amber | red — the call you acted on (rules
 soreness_0_10: null       # 0-10 on waking, before warmup. 1-3 green | 4-6 amber | 7+ red
 rpe_0_10: null            # session-RPE for the day's main session, rated ~30min after
 sleep_context: null       # WHY, not hours — "sick kid, up 3x" / "flight" / null if unremarkable
+alcohol_units: null       # drinks consumed ON this date — log the event on the day it happened.
+                          # Tomorrow's brief looks back here for last night. 0 is a real answer
+                          # and worth recording; null means not asked. A beer or a glass = 1.
 
 # Outdoor sessions only. Don't type this block — `python3 scripts/heat_load.py --workout-json
 # <workout> --write` fills every field from the session's own GPS track (rules/conditions.md).

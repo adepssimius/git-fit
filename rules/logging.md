@@ -51,6 +51,7 @@ readiness: green          # green | amber | red | null — the day's call, see b
 soreness_0_10: 3          # manual. The ladder's only muscular signal.
 rpe_0_10: 5               # manual. Session-RPE for the day's MAIN session. null on rest days.
 sleep_context: null       # WHY the night was what it was — never the hours. See below.
+alcohol_units: 2          # drinks consumed ON this date. Manual. 0 is a real answer.
 ---
 ```
 
@@ -62,6 +63,54 @@ sleep_context: null       # WHY the night was what it was — never the hours. S
 | `rpe_0_10` | when a session happened | Session-RPE, rated ~30min after finishing, not during |
 | `sleep_context` | only when there is one | Free text: "sick kid, up 3×", "flight", "watch strap loose" |
 | `conditions` | outdoor sessions | Written by `scripts/heat_load.py`, not by hand — see below |
+| `alcohol_units` | when known | Drinks consumed *on* this date. Manual — **readers look back a day**, see below |
+
+### `alcohol_units` — added 2026-12-22 at the athlete's request
+
+***"Another thing to take into account is alcohol consumption the previous night. I had 2 beers. I
+find it's affecting me more and more as I approach 40 years old. It should be watched as a data
+point."***
+
+**It gets its own numeric field rather than a sentence in `sleep_context`, for one reason: he is
+describing a TREND.** A free-text note cannot be trended across a block; a number can. A beer or a
+glass of wine counts as 1.
+
+- **IT GOES ON THE DAY HE DRANK, AND THE READER LOOKS BACK.** Corrected by the athlete 2026-12-22
+  at 11:55 — *"Add to the previous day's log. That was a thing from yesterday. You will need to do a
+  look back."* The first version of this section put it on the morning it affected, by analogy with
+  soreness-on-waking. So two beers on Monday evening are `alcohol_units: 2` in **Monday's** entry,
+  and Tuesday's brief has to read Monday to find them.
+
+  **THE REASON IS BETTER THAN "LOG EVENTS ON THEIR DAY", AND IT IS WHY THIS IS NOT A COIN FLIP.**
+  Recording it on the morning it affected **bakes one interpretation into the data.** Recording it
+  on the day he drank records the fact and leaves every interpretation to the reader — the sleep
+  that night, the session the next day, a weekly total, a trend across a block. **A Saturday with
+  beers at lunch AND beers the night before is unrepresentable under the first scheme and trivial
+  under the second.** It is the same principle as the `conditions:` block (store the measurement,
+  let `shade_pct` and the ladder interpret it) and as `AGENTS.md` invariant 8: **the recording step
+  must not smuggle in the analysis.**
+
+  The honest case for the rejected version, since it is not worthless: `sleep_context` already works
+  that way — "sick kid, up 3x" goes on the morning after, not the evening the kid got sick — and
+  this file's own text already named alcohol as a `sleep_context` example. **They coexist:
+  `alcohol_units` is the fact, on the day of; `sleep_context` is the reading, on the morning after.**
+
+  **Tie-break for a late night:** drinks belong to the day he *started* drinking. 11pm Monday is
+  Monday.
+- **The look-back is mechanical, not something a session has to remember.**
+  `.claude/skills/daily-brief/scripts/brief_context.py` prints `alcohol` in its recent-log readout
+  and emits an explicit `-> LOOK BACK:` line when the previous day carries a non-zero value. **If
+  that stops printing, the field has quietly stopped being watched** — which is the whole thing he
+  asked for.
+- **`0` is a real answer and worth recording.** `null` means nobody asked. The difference matters:
+  a block of zeroes is what makes a 2 legible.
+- **It is context for a number, never a verdict.** Alcohol suppresses HRV and raises HR at a given
+  workload, so an elevated HR or a flat HRV on a day with `alcohol_units: 2` **has a candidate
+  explanation that is not fitness**. Record it next to the reading the way `sleep_context` works,
+  and do not re-author a week off a session that carries one.
+- **The ladder does not read it.** No colour, no automatic downgrade. `verify_plan.py` accepts the
+  field but does not print it in the readiness readout yet — if the trend is worth seeing at a
+  glance, that is a small addition to the script and has not been made.
 
 ## Conditions — the one block you don't type
 

@@ -1069,6 +1069,28 @@ gonna negative split at the end of a long effort if I have it in me."*
 
 ## Footwear — the Mont Blanc runs small
 
+### TWO SHOE REGIMES FROM 2027 (athlete, 2026-12-22)
+
+***"I'm going to be racing in a plated road shoe this year for the 10k and 5k efforts, and ghost
+train 2027 will be in the mont Blanc carbon primarily."***
+
+| what | shoe |
+|---|---|
+| **Road races — the 5k and 10k efforts**, incl. the New Castle 10k in April | **a plated road shoe. HE DOES NOT OWN ONE YET** (2026-12-22) |
+| **Ghost Train 2027 and the ultra-specific long work** | **Altra Mont Blanc Carbon**, primarily |
+
+**Why this is at the top of the section rather than in a log entry:** it decides which shoe a
+session's pace targets describe, and `AGENTS.md`'s read order sends every authoring session to this
+file before it writes anything. **A session planning the VO2 cycle needs it; nobody will read
+`log/2026-12-22.md`.**
+
+**The consequence for `athlete/zones.yml`: every pace anchor in it is an UNPLATED Lone Peak 9
+number.** The 2026-08-23 5k TT that produced the 5:09/km anchor was run in the Lone Peak
+(athlete-confirmed 2026-12-22), and `threshold: 5:25` descends from it. **A plated road shoe will
+run faster than those numbers at the same effort, and that is a footwear change rather than a
+fitness change.** The 2027-01-02 TT is what re-anchors `zones.yml`; whatever shoe it is run in is
+the shoe its paces then describe.
+
 ### The rotation (recorded 2026-08-15 — none of this was in the repo before)
 
 | shoe | size | use |

@@ -489,8 +489,19 @@ def main() -> int:
     entries = sorted(p for p in LOGS.glob("*.md") if re.match(r"\d{4}-\d{2}-\d{2}\.md$", p.name))
     for p in entries[-4:]:
         fm, _ = frontmatter(p)
+        # `alcohol_units` is recorded on the day he DRANK, so the night it affected is the
+        # following morning — the brief has to look back a day (athlete, 2026-12-22). Printing
+        # it here is what makes that automatic instead of something a session must remember.
         print(f"  {fm.get('date'):<12} readiness={fm.get('readiness','—'):<7} "
-              f"soreness={fm.get('soreness_0_10','—'):<5} rpe={fm.get('rpe_0_10','—')}")
+              f"soreness={fm.get('soreness_0_10','—'):<5} rpe={fm.get('rpe_0_10','—'):<5} "
+              f"alcohol={fm.get('alcohol_units','—')}")
+    yday = (datetime.date.fromisoformat(date) - datetime.timedelta(days=1)).isoformat()
+    for p in entries:
+        fm, _ = frontmatter(p)
+        if fm.get("date") == yday and fm.get("alcohol_units"):
+            print(f"  -> LOOK BACK: {fm['alcohol_units']} drink(s) logged on {yday}, so they land on "
+                  f"LAST NIGHT's sleep. Context for a flat HRV or a high HR, never a verdict "
+                  f"(rules/logging.md)")
     if not any(fm.get("date") == date for fm, _ in (frontmatter(p) for p in entries)):
         print(f"  -> log/{date}.md does NOT exist yet")
 
