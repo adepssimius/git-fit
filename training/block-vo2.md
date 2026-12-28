@@ -115,7 +115,7 @@ fatigue.
 mid-Zone 2 — the shape w25 used. He asked *"is the Zone 2 on Sunday actually useful?"*, which it was
 not: mid-Z2 for 15min is the grey zone, and this file says moderate volume is not what moves the
 number. **Athlete: *"Both threshold. I'm rested enough to do it."*** So the ramp-in now carries
-**three threshold sessions before the TT** — 12-20 continuous, 12-22 and 12-29 broken — rather than
+**three threshold sessions before the TT** — 12-20 continuous, 12-22 and 12-30 broken — rather than
 one. **The ramp-in protects tendons from interval speed; it was never meant to be soft**, and this
 is the second time the athlete has had to say so (the first was 2026-11-14, *"Are those workouts just
 strides?"*).
@@ -134,7 +134,8 @@ the best thing to do with it.
 
 ## Cycle 1, week by week
 
-**Weeks 1-2 are authored.** Weeks 3-7 are structure only, and deliberately so — see below.
+**Weeks 1-3 are authored** (w30 on 2026-12-27). **Weeks 4-7 are structure only, and deliberately
+so** — see below.
 
 | wk | block wk | dates | week file | what it is |
 |---|---|---|---|---|
@@ -143,7 +144,7 @@ the best thing to do with it.
 | — | 27 | Mon 12-07 → Sun 12-13 | *never authored* | One run, on 12-13. The week the plan ran out |
 | 1 | 28 | Mon 12-14 → Sun 12-20 | [w28.md](weeks/w28.md) | **ramp-in: strides, hills, threshold.** 5 runs, 234min. 6×20s flat, 6×20s uphill, **15min continuous threshold** |
 | 2 | 29 | Mon 12-21 → Sun 12-27 | [w29.md](weeks/w29.md) | **2×10min threshold. Christmas week — hold volume, do not add.** 5 runs, 218min |
-| 3 | 30 | Mon 12-28 → Sun 01-03 | *not authored* | **threshold again Tue 12-29, then 5k TT Sat 01-02.** The gate on everything below |
+| 3 | 30 | Mon 12-28 → Sun 01-03 | [w30.md](weeks/w30.md) | **threshold again Wed 12-30, then 5k TT Sat 01-02.** The gate on everything below. 5 runs, 237min |
 | 4 | 31 | Mon 01-04 → Sun 01-10 | *not authored* | first full interval week. Quality 1: 4×3min. Quality 2: 8×1min |
 | 5 | 32 | Mon 01-11 → Sun 01-17 | *not authored* | 5×3min; 10×1min |
 | 6 | 33 | Mon 01-18 → Sun 01-24 | *not authored* | 4×4min; 2×(6×30/30) |
@@ -210,7 +211,7 @@ against a stale `vo2:` would prescribe a pace that is wrong in an unknown direct
 | **`threshold`** | 5k pace × ~1.05, the ratio `zones.yml` already corroborated on 2026-08-15 (5:25 / 5:09 = 1.052) | **good** |
 | **`tempo`** | threshold + 15s, the gap this table has always held | good |
 | **`vo2`, `rep`, `stride`** | **estimate only — see below** | **provisional** |
-| **ZoneSense vs pace** | the 12-22 and 12-29 threshold sessions and the TT together — what pace did ZS Z2's upper end actually correspond to | **the useful cross-check** |
+| **ZoneSense vs pace** | the 12-22 and 12-30 threshold sessions and the TT together — what pace did ZS Z2's upper end actually correspond to | **the useful cross-check** |
 | **the goal metric** | `MAXVO2` from the TT's SML header | the first high-quality reading |
 
 **`vo2` is the one a 5k cannot pin, and this is the trap the current file fell into.** VO2max pace

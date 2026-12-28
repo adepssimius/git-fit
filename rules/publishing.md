@@ -104,6 +104,24 @@ on it.
 **And verify with `guides_list` afterwards rather than trusting the pin/unpin response**, which
 reports the call's immediate result and evidently not the durable state.
 
+**AMENDED 2026-12-27: `guides_list`'s own `pinned` field was stale too. Use `guides_priority`.**
+After pinning `f7jtp9ip` (Tue 12-29) the pin call returned `pinned: true`, and the very next
+`guides_list` reported **`pinned: false`** for it — while still showing `lw2zdxso` and `t3gb6ydg`
+as `pinned: true` after both had just been unpinned. **So neither the call response nor
+`guides_list` could be trusted on the same request.** A second pin, then
+**`guides_priority`, settled it: `f7jtp9ip` is first in the order.**
+
+**`guides_priority` returns the account's guides in priority order, most recently pinned first.**
+That ordering is the thing the watch actually uses, so it is the honest check — and unlike the
+`pinned` booleans it answered correctly on the first read. **Verify a pin there, and if it is not
+first, pin again and re-check rather than assuming the response.**
+
+**The unpins still did not stick** — `t3gb6ydg` (the August TT, now unpinned four separate times)
+and `lw2zdxso` both remain pinned, sitting 2nd and 3rd behind the deliberate pin. **That is
+survivable precisely because the pin worked:** stale guides behind the right one are clutter, not a
+wrong session on the watch face. It is the fourth confirmation that unpinning is not a tool to rely
+on.
+
 **When the date genuinely cannot be fixed, PIN the guide instead.** `guides_pin` is independent of
 `localDate`, so a guide filed under the wrong day still comes up first on the watch. **This is now a
 fallback rather than the standard move** — since a same-day upload works, prefer uploading a
