@@ -47,6 +47,34 @@ is **~7-14 g carbs and ~85-170 mg sodium** depending on whether they mixed 1 or 
 |---|---|---|---|
 | **Pepcid AC Maximum Strength** | 1 tablet, famotidine 20 mg | 1 tablet with water, not chewed. **Max 2 in 24 h** | Acid reducer for heartburn. To prevent, take 10-60 min before the food that causes it. Does not help a stomach that has stopped emptying |
 
+## Sleep and recovery
+
+| Product | Unit | Carbs | Caffeine | What is actually in it |
+|---|---|---|---|---|
+| **Formulas Dream Shot** (original) | 1 shot, 2 fl oz | **17 g (16 g sugar)**, 75 kcal | 0 mg | Glycine **3000 mg**, L-theanine **200 mg**, Magtein magnesium L-threonate **1000 mg** (= **72 mg elemental Mg**), ashwagandha extract **100 mg**, PeptiSleep brown-rice hydrolysate **250 mg**, CherryPURE tart cherry juice 2 fl oz. Also B6 25 mg, potassium 223 mg. **No melatonin** |
+| **Formulas Dream Shot, No Sugar** | 1 shot, 2 fl oz | **5 g (0 g sugar)**, 20 kcal | 0 mg | Same six actives at the same doses. Fermented Reb-M instead of the sugar |
+
+**First taken 2026-12-27, before bed** (`log/2026-12-27.md`). **Which version he has is not recorded**
+— it is the only thing that matters nutritionally, and the two differ by 16 g of sugar. Check the
+bottle.
+
+**Three things worth knowing before this gets read as a plan input:**
+
+- **It has no melatonin and no sedative.** The actives are a magnesium salt, two amino acids
+  (glycine, theanine), an adaptogen and a milk-peptide analogue. **That makes it low-risk to take
+  nightly**, unlike melatonin, which is the thing most sleep products lean on.
+- **It is not a substitute for the thing the data says is costing him sleep.** The worst nights of
+  this window track alcohol and a late hot tub, not a missing supplement — see
+  [`log/2026-12-22.md`](../log/2026-12-22.md) and § `alcohol_units` in
+  [`rules/logging.md`](logging.md). **A 3 g glycine shot will not out-run 3 drinks.**
+- **B6 at 25 mg is ~1500% of the RDA.** Harmless at one shot. Worth noticing only if he ends up
+  stacking it with a multivitamin every night for months; chronic high-dose B6 is the one ingredient
+  here with a known ceiling.
+
+**It is a data point, not a confound to control for.** `rules/logging.md` has no field for it and
+does not need one yet — if he takes it regularly, `sleep_context` is where it goes, the way alcohol
+and the hot tub do.
+
 ## Sodium equivalents — ~900 mg, one SALTY packet
 
 | To get ~900 mg | Practical? |
@@ -71,3 +99,6 @@ is **~7-14 g carbs and ~85-170 mg sodium** depending on whether they mixed 1 or 
 - [Pepcid AC Maximum Strength — DailyMed label](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2854047f-c5c4-43c3-8ef2-5c0a84a307f2)
 - [Nuun Sport — Nuun](https://nuunlife.com/products/nuun-sport) ·
   [Nuun Sport + Caffeine — Nuun](https://nuunlife.com/products/nuun-sport-caffeine-1)
+- [Formulas Dream Shot — The Feed](https://thefeed.com/products/formulas-dream-shot) ·
+  [Open Food Facts label scan](https://us.openfoodfacts.org/product/0850072390567/dream-shot-formulas)
+  (looked up 2026-12-27, not 2026-10-04 like the rest of this file)
