@@ -1,9 +1,16 @@
 # Logging — the daily record, and the two numbers only the athlete can supply
 
-Five of the seven signals in the readiness ladder (`rules/progression.md`) now come out of the
+Five of the six signals in the readiness ladder (`rules/progression.md`) now come out of the
 Suunto wellness API automatically: sleep duration, fragmentation, HRV, resting HR, body resources.
-**This file covers the rest** — the two manual signals the watch cannot measure, and the context
+**This file covers the rest** — the two manual numbers the watch cannot measure, and the context
 that makes the automatic five interpretable.
+
+**Soreness is the only manual signal left in the ladder.** RPE is still rated for every session and
+still checked, but **the RPE-trend row was dropped from the ladder on 2026-12-29** at the athlete's
+instruction — see `rules/progression.md` § *RPE trend was dropped from the ladder*. **Nothing in
+this file changes because of it:** `rpe_0_10` is still required, the anchored scale and the
+expected-RPE table below still stand, and `scripts/verify_plan.py` still warns on an over-plan
+rating. It just no longer downgrades a day on its own.
 
 Everything else in a log entry is a diary. Diaries are welcome and often turn out to matter, but
 they are not what the plan reads.
@@ -12,9 +19,11 @@ they are not what the plan reads.
 
 Three consumers, ordered by how much they actually change the plan:
 
-1. **The readiness ladder** (`rules/progression.md`) needs **soreness** and an **RPE trend**. Both
-   are manual. Without them the ladder runs on five signals instead of seven, and — more
+1. **The readiness ladder** (`rules/progression.md`) needs **soreness**. It is the only manual
+   signal left in it. Without it the ladder runs on five signals instead of six, and — more
    importantly — on five signals that all describe *the night*, none that describe *the legs*.
+   **That is exactly why dropping the RPE row did not weaken the ladder and dropping soreness
+   would:** RPE reports how hard he chose to run, soreness reports what the legs are.
 2. **The re-author triggers** (`rules/progression.md` § "When `log/` should trigger a re-author").
    Two consecutive amber/red weeks pushes the whole Champion-week mapping out, taper included. That
    only fires if amber and red are being written down.
@@ -192,7 +201,9 @@ soreness."*). So:
 | 8–9 | Very hard, counting down the reps |
 | 10 | Maximal |
 
-**Expected RPE by session type** — this is what "over plan" in the ladder's RPE-trend row means:
+**Expected RPE by session type** — this is what "over plan" means. It is read by
+`scripts/verify_plan.py`, which warns on any session ≥2 over. **It no longer feeds the readiness
+ladder** (dropped 2026-12-29), so an over-plan rating is a flag to read rather than a day downgraded:
 
 | `type` | Expected | If it comes in ≥2 higher |
 |---|---|---|

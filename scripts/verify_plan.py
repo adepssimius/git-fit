@@ -64,8 +64,10 @@ WEEKDAY_TYPES = {"easy", "tempo", "intervals", "recovery"}
 # ---- log/ (rules/logging.md) ----
 LOG_ENTRY_RE = re.compile(r"\d{4}-\d{2}-\d{2}\.md")   # everything else in log/ is not an entry
 READINESS_VALUES = {"green", "amber", "red"}
-# Expected session-RPE per session type. The ladder's "RPE trend" row asks whether a session came
-# in over plan; this table is what "plan" means. See rules/logging.md for the anchors.
+# Expected session-RPE per session type; this table is what "over plan" means. See rules/logging.md
+# for the anchors. NOTE: the readiness ladder's "RPE trend" row was dropped on 2026-12-29 (athlete;
+# rules/progression.md). These checks are deliberately unaffected — an over-plan RPE is still worth
+# warning about, it just no longer downgrades a day or drops a strength tier.
 EXPECTED_RPE = {
     "recovery": 2, "walk": 2,
     "easy": 3, "aerobic-base": 3,
@@ -74,7 +76,7 @@ EXPECTED_RPE = {
     "tempo": 6,
     "intervals": 7,
 }
-RPE_OVER_PLAN = 2          # the ladder's red condition: +2 or more over plan
+RPE_OVER_PLAN = 2          # warn at +2 or more over plan (was the ladder's red condition until 12-28)
 LOG_STALE_DAYS = 10        # warn only; a lapsed log degrades the ladder silently
 
 # ---- conditions: (rules/conditions.md), written by scripts/heat_load.py ----

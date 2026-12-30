@@ -26,14 +26,14 @@ suunto:
   # Resolved 2026-12-27 against master's 12-22T07:31 stamp: this thread's 08:32 pull used
   # since_ms = 12-19T07:31, so it already covers everything the 12-22 pull did. The later
   # watermark subsumes the earlier one here; it is not being advanced past unread data.
-  last_pull_at: 2026-12-27T21:53:05-05:00
-  last_pull_ms: 1798426385467
+  last_pull_at: 2026-12-28T09:24:44-05:00
+  last_pull_ms: 1798467884622
   lookback_hours: 48
   covers: wellness_sleep, wellness_recovery, workouts_list
 
 liftosaur:
   # Same resolution as suunto above.
-  last_pull_at: 2026-12-27T21:53:05-05:00
-  last_pull_ms: 1798426385467
+  last_pull_at: 2026-12-28T09:24:44-05:00
+  last_pull_ms: 1798467884622
   lookback_hours: 48
   covers: get_history. Program text is read fresh every brief, so it is not watermarked.

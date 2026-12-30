@@ -23,12 +23,11 @@ sessions carrying `time_critical:` have a real clock requirement.
 
 Check each morning against the day's plan, worst signal wins:
 
-**Three of these four signals are now pulled automatically from Suunto wellness** rather than
+**Five of these six signals are now pulled automatically from Suunto wellness** rather than
 hand-logged — sleep duration/quality, HRV, and resting HR all come from the nightly record, and
-body-resource "balance" is sampled through the day. Only soreness and RPE need entering by hand;
-**`rules/logging.md` is where they go**, along with the anchored 0–10 scales that keep them
-comparable across the block and the expected-RPE-by-session-type table that defines "over plan"
-in the row below.
+body-resource "balance" is sampled through the day. **Only soreness needs entering by hand**;
+**`rules/logging.md` is where it goes**, along with the anchored 0–10 scale that keeps it
+comparable across the block.
 
 | Signal | Green | Amber | Red | Source |
 |---|---|---|---|---|
@@ -38,7 +37,36 @@ in the row below.
 | Resting HR | ≤43 | 44–48 | ≥49 | Suunto |
 | Body resources ("balance") | ≥0.70 | 0.40–0.70 | <0.40 | Suunto `wellness_recovery` |
 | Soreness (0–10) | ≤3 | 4–6 | ≥7 | manual, `log/` |
-| RPE trend (last 3 sessions) | on target | +1 over plan | +2 or more | manual, `log/` |
+
+### RPE trend was dropped from the ladder — athlete, 2026-12-29 (the 12-28 brief thread)
+
+**It was the seventh row and it is gone.** The row read *"RPE trend (last 3 sessions) | on target |
++1 over plan | +2 or more"*, had been in the ladder since the initial commit on 2026-08-03, and was
+never edited. **Removed at the athlete's own instruction**, chosen from a poll that also offered
+narrowing the window or exempting explained sessions: *"Drop the row from the ladder entirely."*
+
+**What forced the question.** 2026-12-22's threshold session rated **8 against a `tempo`'s expected
+6** — the first +2 in the repo's history, and the only time the row ever scored anything but green
+or `—`. [`log/2026-12-22.md`](../log/2026-12-22.md) had already established the cause: rep 1 was run
+at GAP 5:14/km against a 5:25–5:35 band, with 24:18 in HR Z4/Z5. **He rated what he actually ran.**
+Then a holiday week with one run in it held that single session inside a three-session window for
+**six days and five rest days**, through [12-27](../log/2026-12-27.md) and
+[12-28](../log/2026-12-28.md), both of which had to argue at length for not letting it set the day's
+call. **Two consecutive mornings of overriding a row is the row being wrong, not the mornings.**
+
+**Why dropping beats fixing, in his judgement and on the evidence.** The row measures a *decision* —
+how hard he chose to run — and reports it as *state*. The five Suunto signals and soreness measure
+state directly. On 12-27 every one of them disagreed with the red row, and the session immediately
+after the 8 rated 3 against a 3 and averaged HR 134, below HR Z2's floor. **The row's one firing in
+five months was a false positive.**
+
+**RPE is still logged, still rated, and still checked — nothing about `rules/logging.md` changes.**
+`rpe_0_10` stays required for every session, the anchored 0–10 scale and the
+expected-RPE-by-session-type table stay exactly as they are, and **`scripts/verify_plan.py` still
+warns on any session that comes in ≥2 over plan**, including the heat-aware version of that warning.
+**What changed is only that an over-plan RPE no longer downgrades a day or drops a strength tier.**
+It is a flag to read, not a verdict that acts on its own — which is what the 12-22 case needed and
+is how `AGENTS.md`'s own verification section already describes it.
 
 Baselines to compare against are in `athlete/zones.yml` → `baseline`. **Fragmentation matters as
 much as duration** — the night of 2026-08-01 totalled 8h00 but arrived in seven separate pieces

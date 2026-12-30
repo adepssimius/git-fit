@@ -97,8 +97,11 @@ day rather than a fitness signal. Reporting yesterday's session as harder-than-p
 ambient number is how the 08-02 30k got read as chronic mis-pacing. If it prompts for `shade_pct`,
 ask the athlete in the brief — it is a one-word answer and the only field he owes it.
 
-**2. Score the readiness ladder** in `rules/progression.md`. Seven signals, worst one wins. Five come
-from Suunto; soreness and RPE trend come from `log/`. Report each with its actual number, not just a
+**2. Score the readiness ladder** in `rules/progression.md`. Six signals, worst one wins. Five come
+from Suunto; **soreness is the only one from `log/`** — the RPE-trend row was dropped from the ladder
+on 2026-12-29 at the athlete's instruction, so **do not score it and do not give it a row.** RPE is
+still rated and still logged; `verify_plan.py` warns on an over-plan rating, and that warning is
+debrief material rather than a readiness signal. Report each with its actual number, not just a
 colour — "sleep 7h18" next to an amber tells him what to do differently tonight; amber alone doesn't.
 The number goes in the table's Reading cell and the colour in its Status cell (section 1 below, which
 also says how to write the colour in Discord versus everywhere else).
@@ -142,7 +145,7 @@ Then six sections, in this order. The order matters — it runs data → judgeme
 ### 1. The data
 
 Last night and where he stands. A compact table with the actual readings, not just colours: sleep
-duration and quality, HRV, resting HR, body resources, soreness, RPE trend. Add anything from the
+duration and quality, HRV, resting HR, body resources, soreness. Add anything from the
 wellness pull that's genuinely unusual — a deep-sleep collapse, a fragmented night, an HRV outlier —
 and say whether it has an obvious cause.
 
@@ -156,9 +159,14 @@ and say whether it has an obvious cause.
 | Resting HR | 41 bpm, on a 40-41 baseline | 🟢 |
 | Body resources | 0.87 at 08:30, climbing all morning | 🟢 |
 | Soreness | 4 on waking, up from 3 | 🟡 |
-| RPE trend | lap sim 4 vs 5 expected; ride 6 vs 6 | 🟢 |
 
 Overall 🟡 — worst signal wins, and today that's the soreness, not the sleep.
+
+**There is no RPE row.** The table had seven rows until 2026-12-29, when the athlete dropped the
+RPE-trend signal from the ladder outright (`rules/progression.md` § *RPE trend was dropped*). Its one
+firing in five months was a false positive, and two consecutive briefs had to argue for overriding
+it. **Don't reinstate it, in any form** — not as a seventh row, not as an uncoloured `—` row, not as
+a footnote under the table. An over-plan RPE belongs in the debrief.
 
 **How the Status colour is written depends on where the brief is read — the emoji are Discord-only.**
 (Athlete, 2026-10-03: *"those style edits only apply when you are called from the context of
@@ -182,7 +190,7 @@ Everything else about the table applies in every context:
 
 - **Numbers and qualifiers go in Reading, never in Status.** Status is the colour alone, so the
   column scans in one glance; Reading is where "sleep 7h14" tells him what to do differently tonight.
-- **All seven ladder signals get a row, every morning.** A signal with no number still gets its row,
+- **All six ladder signals get a row, every morning.** A signal with no number still gets its row,
   Reading saying so ("no sleep record came through") and Status `—`. A dropped row hides a question
   he needs to be asked — see "When a ladder signal is missing" below.
 - **Follow the table with a one-line overall call naming which signal drives it**, as above. "Overall
@@ -395,8 +403,9 @@ So, whenever sleep looks short, fragmented or absent:
   training away over a sync delay. Ask, re-pull, then decide.
 
 **When a ladder signal is missing, ask him. Do not score the ones that are left and call it a
-readiness call.** Added 2026-09-19 after the brief did exactly that. Four of seven signals were
-missing — no sleep record for the second night running, so duration, quality, HRV and resting HR
+readiness call.** Added 2026-09-19 after the brief did exactly that. Four of the seven signals the
+ladder had **at the time** were missing — it has six now, see above — no sleep record for the second
+night running, so duration, quality, HRV and resting HR
 were all absent. The brief scored the one remaining Suunto number (body resources, 0.34) as red,
 opened on **"Readiness: RED"**, wrote `readiness: red` into the log's frontmatter, and recommended
 cutting the 110min long run to 85. He had slept well. His answer: *"I'm not cutting anything. I had
@@ -427,7 +436,7 @@ repo's history came from exactly that.
 
 **Don't pad.** He reads this every morning. A brief that recaps what he already knows is one he
 starts skimming, and then he skims the morning something actually matters. If a section has nothing
-new, drop it. **Two things are never padding and never dropped:** the seven-row readiness table
+new, drop it. **Two things are never padding and never dropped:** the six-row readiness table
 (section 1) and the today/tomorrow table (section 3). Their value is that they are the same shape
 every morning.
 
